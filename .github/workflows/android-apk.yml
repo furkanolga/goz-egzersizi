@@ -1,0 +1,82 @@
+name: Android APK ve Surum Paketleri
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kaynak kodunu indir
+        uses: actions/checkout@v4
+
+      - name: Java 17 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Android SDK hazirla
+        uses: android-actions/setup-android@v3
+
+      - name: Gradle 8.7 kur
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Imzali Android APK derle
+        run: |
+          if [ -d "android" ]; then
+            cd android
+          elif [ -d "goz_egzersizi_android" ]; then
+            cd goz_egzersizi_android
+          fi
+          gradle assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/GozEgzersizi-Android.apk"
+
+      - name: Windows ve macOS ZIP paketlerini hazirla
+        run: |
+          python3 - << 'PY'
+          import os, pathlib, zipfile
+
+          win_dir = pathlib.Path("windows")
+          if win_dir.is_dir():
+              with zipfile.ZipFile("Goz_Egzersizi_Windows.zip", "w", zipfile.ZIP_DEFLATED) as zf:
+                  for f in ["OKU_BENI_KURULUM.txt", "Kurulum.bat", "Goz_Hatirlatici_Kontrol.bat", "timer_hud.ps1"]:
+                      zf.write(win_dir / f, arcname=f)
+
+          mac_dir = pathlib.Path("macos")
+          if mac_dir.is_dir():
+              for sh in ["Kurulum.command", "Goz_Hatirlatici_Kontrol.command", "kurulum.sh", "goz_kontrol.sh", "run_reminder.sh"]:
+                  os.chmod(mac_dir / sh, 0o755)
+              with zipfile.ZipFile("Goz_Egzersizi_Mac.zip", "w", zipfile.ZIP_DEFLATED) as zf:
+                  for f in ["OKU_BENI_KURULUM.txt", "Kurulum.command", "Goz_Hatirlatici_Kontrol.command", "kurulum.sh", "goz_kontrol.sh", "run_reminder.sh", "timer_hud.js"]:
+                      zf.write(mac_dir / f, arcname=f"Goz_Egzersizi_Mac/{f}")
+          PY
+
+      - name: Indirilebilir APK artifact yukle
+        uses: actions/upload-artifact@v4
+        with:
+          name: GozEgzersizi-Android-APK
+          path: GozEgzersizi-Android.apk
+          if-no-files-found: error
+
+      - name: GitHub Release olustur veya guncelle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ASSETS=("GozEgzersizi-Android.apk")
+          [ -f "Goz_Egzersizi_Windows.zip" ] && ASSETS+=("Goz_Egzersizi_Windows.zip")
+          [ -f "Goz_Egzersizi_Mac.zip" ] && ASSETS+=("Goz_Egzersizi_Mac.zip")
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            gh release upload v1.0.0 "${ASSETS[@]}" --clobber
+          else
+            gh release create v1.0.0 "${ASSETS[@]}" \
+              --title "Göz Egzersizi Hatırlatıcı v1.0.0 (Android, Windows, macOS)" \
+              --notes "Android telefon ve tabletler için imzalı APK paketi ile Windows ve macOS için kurulumsuz hazır ZIP paketleri."
+          fi

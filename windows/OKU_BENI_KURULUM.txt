@@ -1,0 +1,15 @@
+﻿GÖZ EGZERSİZİ HATIRLATICI (WINDOWS 10 VE 11 KURULUM REHBERİ)
+=============================================================
+
+WhatsApp veya internetten indirdikten sonra 3 kısa adımda kurabilirsiniz:
+
+1. TÜMÜNÜ AYIKLA:
+   İndirdiğiniz ZIP dosyasına sağ tıklayın ve "Tümünü Ayıkla" (Extract All) seçeneğine basın.
+
+2. KURULUMU BAŞLAT:
+   Dışarı çıkan klasörün içindeki "Kurulum" (Kurulum.bat) dosyasına çift tıklayın.
+   NOT: İlk açılışta mavi renkli "Windows kişisel bilgisayarınızı korudu" ekranı çıkarsa sol taraftaki "Ek bilgi" yazısına tıklayıp "Yine de çalıştır" düğmesine basın.
+
+3. DURAKLATMA VEYA KALDIRMA:
+   Kurulum bittiğinde her 20 dakikada bir (bilgisayar başındaysanız) 25 saniyelik göz dinlendirme sayacı otomatik açılır.
+   Film izlerken geçici olarak duraklatmak, yeniden açmak veya tamamen kaldırmak isterseniz "Goz_Hatirlatici_Kontrol" dosyasına çift tıklamanız yeterlidir.

@@ -1,0 +1,15 @@
+GÖZ EGZERSİZİ HATIRLATICI (MAC KURULUM REHBERİ)
+================================================
+
+WhatsApp veya internetten indirdikten sonra 3 kısa adımda kurabilirsiniz:
+
+1. ZIP DOSYASINI AÇIN:
+   İndirdiğiniz Goz_Egzersizi_Mac.zip dosyasına çift tıklayın (Mac otomatik olarak klasöre çıkarır).
+
+2. KURULUMU BAŞLATIN:
+   Çıkan klasördeki "Kurulum.command" dosyasına sağ tıklayıp "Aç" seçeneğine basın.
+   NOT: Mac güvenlik uyarısı verip dosyayı açmazsa Sistem Ayarları > Gizlilik ve Güvenlik ekranının en altına inip "Yine de Aç" düğmesine bir kez basmanız yeterlidir.
+
+3. DURAKLATMA VEYA TEST ETME:
+   Kurulum bittiğinde her 20 dakikada bir 25 saniyelik göz egzersizi sayacı otomatik açılır.
+   Film izlerken geçici olarak duraklatmak veya yeniden başlatmak için "Goz_Hatirlatici_Kontrol.command" dosyasına çift tıklayabilirsiniz.
