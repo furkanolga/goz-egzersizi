@@ -21,8 +21,12 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Android SDK hazirla
-        uses: android-actions/setup-android@v3
+      - name: Android SDK lisanslarini onayla
+        run: |
+          SDKMGR=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager | head -n 1)
+          if [ -n "$SDKMGR" ]; then
+            yes | "$SDKMGR" --licenses >/dev/null 2>&1 || true
+          fi
 
       - name: Gradle 8.7 kur
         uses: gradle/actions/setup-gradle@v4
